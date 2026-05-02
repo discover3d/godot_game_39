@@ -1,0 +1,41 @@
+[gd_scene format=3]
+
+[node name="root" type="Node2D"]
+script = "res://scripts/Main.gd"
+
+[node name="Player" type="CharacterBody2D" parent="."]
+script = "res://scripts/Player.gd"
+
+[node name="SpriteContainer" type="Node2D" parent="Player"]
+
+[node name="BaseSprite" type="Sprite2D" parent="Player/SpriteContainer"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="BattleSystem" type="Control" parent="UI"]
+layout_mode = 3
+anchors_preset = 0
+script = "res://scripts/BattleSystem.gd"
+
+[node name="UI" type="VBoxContainer" parent="UI/BattleSystem"]
+layout_mode = 0
+
+[node name="PlayerStatus" type="HBoxContainer" parent="UI/BattleSystem/UI"]
+layout_mode = 2
+
+[node name="HPBar" type="ProgressBar" parent="UI/BattleSystem/UI/PlayerStatus"]
+layout_mode = 2
+
+[node name="MPBar" type="ProgressBar" parent="UI/BattleSystem/UI/PlayerStatus"]
+layout_mode = 2
+
+[node name="SkillPanel" type="VBoxContainer" parent="UI/BattleSystem/UI"]
+layout_mode = 2
+
+[node name="SkillButtons" type="VBoxContainer" parent="UI/BattleSystem/UI/SkillPanel"]
+layout_mode = 2
+
+[node name="BattleLog" type="RichTextLabel" parent="UI/BattleSystem/UI"]
+layout_mode = 2

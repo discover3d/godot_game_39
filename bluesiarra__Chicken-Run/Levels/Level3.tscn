@@ -1,0 +1,55 @@
+[gd_scene load_steps=6 format=2]
+
+[ext_resource path="res://Player.tscn" type="PackedScene" id=1]
+[ext_resource path="res://grass_tileset.tres" type="TileSet" id=2]
+[ext_resource path="res://Enemy.tscn" type="PackedScene" id=3]
+[ext_resource path="res://Key.tscn" type="PackedScene" id=4]
+[ext_resource path="res://JumpPad.tscn" type="PackedScene" id=5]
+
+[node name="Level3" type="Node2D"]
+
+[node name="Tutorial1" type="Label" parent="."]
+margin_left = -19.0
+margin_top = -40.0
+margin_right = 212.0
+margin_bottom = -26.0
+custom_colors/font_color = Color( 0, 0, 0, 1 )
+text = "I've heard there's monsters nearby.."
+
+[node name="Tutorial2" type="Label" parent="."]
+margin_left = 332.0
+margin_top = -120.0
+margin_right = 438.0
+margin_bottom = -52.0
+custom_colors/font_color = Color( 0, 0, 0, 1 )
+text = "This is a walking mushroom.. jump on it to kill it!"
+autowrap = true
+
+[node name="Player" parent="." instance=ExtResource( 1 )]
+position = Vector2( -59, 16 )
+
+[node name="Enemy" parent="." instance=ExtResource( 3 )]
+position = Vector2( 473, -46 )
+
+[node name="Enemy2" parent="." instance=ExtResource( 3 )]
+position = Vector2( 609, -239 )
+
+[node name="TileMap" type="TileMap" parent="."]
+tile_set = ExtResource( 2 )
+cell_size = Vector2( 32, 32 )
+format = 1
+tile_data = PoolIntArray( -458736, 3, 0, -458735, 4, 0, -458734, 4, 0, -458733, 5, 0, -393200, 6, 0, -393199, 7, 0, -393198, 7, 0, -393197, 8, 0, -196586, 1, 0, -131052, 1, 0, -65526, 3, 0, -65525, 4, 0, -65524, 4, 0, -65523, 4, 0, -65522, 4, 0, -65521, 5, 0, -65518, 1, 0, 10, 6, 0, 11, 7, 0, 12, 7, 0, 13, 7, 0, 14, 7, 0, 15, 8, 0, 131066, 3, 0, 131067, 4, 0, 131068, 4, 0, 131069, 4, 0, 131070, 4, 0, 131071, 4, 0, 65536, 4, 0, 65537, 4, 0, 65538, 4, 0, 65539, 4, 0, 65540, 4, 0, 65541, 4, 0, 65542, 5, 0, 196602, 6, 0, 196603, 7, 0, 196604, 7, 0, 196605, 7, 0, 196606, 7, 0, 196607, 7, 0, 131072, 7, 0, 131073, 7, 0, 131074, 7, 0, 131075, 7, 0, 131076, 7, 0, 131077, 7, 0, 131078, 8, 0 )
+
+[node name="Key1" parent="." instance=ExtResource( 4 )]
+position = Vector2( 497, -46 )
+
+[node name="Key2" parent="." instance=ExtResource( 4 )]
+position = Vector2( 608, -238 )
+
+[node name="Key3" parent="." instance=ExtResource( 4 )]
+position = Vector2( -148, -40 )
+
+[node name="JumpPad" parent="." instance=ExtResource( 5 )]
+position = Vector2( 720, -112 )
+
+[connection signal="body_entered" from="JumpPad" to="Player" method="onJumpPadCollision"]

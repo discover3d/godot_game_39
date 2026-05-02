@@ -1,0 +1,15 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+path="res://.import/ForestWalk-320bit.mp3-27dc907460cbc2663542deaa15d231f6.mp3str"
+
+[deps]
+
+source_file="res://sound/ForestWalk-320bit.mp3"
+dest_files=[ "res://.import/ForestWalk-320bit.mp3-27dc907460cbc2663542deaa15d231f6.mp3str" ]
+
+[params]
+
+loop=true
+loop_offset=0
